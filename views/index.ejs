@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style/main.css" />
+  <title>ToDo List</title>
+</head>
+<body>
+  <h1>Welcome</h1>
+  <ol class="todo-list">
+    <% locals.todos.forEach((todo) => { %>
+      <li>
+        <span class="todo-text"><%= todo.todo_description %></span>
+        <form class="delete-form" action="/deleteTodo" method="POST">
+          <button type="submit" name="todoId" value="<%= todo.id %>">Done !</button>
+        </form>
+        <button class="btn-update" data-todo-id="<%= todo.id %>">Update</button>
+        <div class="update-data" data-todo-id="<%= todo.id %>">
+          <form action="/updateTodo" method="POST">
+            <input type="text" name="updateTodo" value="<%= todo.todo_description %>" />
+            <input type="hidden" name="todoId" value="<%= todo.id %>" />
+            <button class="submit-btn" type="submit">Submit</button>
+          </form>
+        </div>
+      </li>
+    <% }) %>
+  </ol>
+  <form id="new-todo-form" action="/newTodo" method="POST">
+    <input type="text" name="newTodo" placeholder="Write Your Todo Here" />
+    <input type="submit" value="Submit" />
+  </form>
+
+  <script>
+    document.querySelectorAll('.btn-update').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.update-data').forEach((form) => {
+          if (btn.dataset.todoId === form.dataset.todoId) {
+            form.classList.toggle('is-editing');
+          } else {
+            form.classList.remove('is-editing');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
